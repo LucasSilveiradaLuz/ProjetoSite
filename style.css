@@ -9,17 +9,17 @@
 
 /* VARIAVEIS */
 :root{
-  --color-neutral-0: #FFF;
-  --color-primary1: #6B4226;
-  --color-primary2: #1D1D1D;
-  --color-primary3: #E9A209;
-  --color-secundary1: #F5EDE3;
-  --color-secundary2: #EEEEEE;
-  --color-secundary3: #F7E2C6;
+  --color-neutral-0: #232136;         /* Fundo escuro gamer */
+  --color-primary1: #a277ff;          /* Roxo suave */
+  --color-primary2: #61ffca;          /* Verde neon suave */
+  --color-primary3: #82aaff;          /* Azul gamer */
+  --color-secundary1: #29263c;        /* Cinza grafite */
+  --color-secundary2: #393552;        /* Cinza médio */
+  --color-secundary3: #2d2a45;        /* Cinza azulado */
 
-  --button: #556B2F;
-  --buttonHover: #4A5D26;
-  --shadow: rgba(0, 0, 0, 0.1);
+  --button: #a277ff;                  /* Roxo para botões */
+  --buttonHover: #82aaff;             /* Azul ao passar mouse */
+  --shadow: rgba(97, 255, 202, 0.12); /* Sombra neon suave */
 }
 
 /* GERAL */
@@ -85,8 +85,9 @@ header{
   padding: 28px 8%;
   position: sticky;
   top: 0;
-  background-color: #eee3d8;
+  background-color: var(--color-neutral-0); /* Fundo escuro gamer */
   z-index: 3;
+  box-shadow: 0 2px 16px 0 var(--shadow);
 }
 
 #body a{
@@ -102,9 +103,11 @@ header{
 
 .nav-logo{
   font-size: 24px;
-  color: var(--color-primary1);
+  color: var(--color-primary2); /* Verde neon suave */
   display: flex;
   gap: 8px;
+  text-shadow: 0 0 8px var(--color-primary2), 0 0 2px #fff;
+  letter-spacing: 2px;
 }
 
 .nav-list{
@@ -115,12 +118,17 @@ header{
 
 .nav-item a{
   text-decoration: none;
-  color: var(--color-primary2);
-  opacity: 90%;
-  font-weight: 600;
-
+  color: var(--color-primary3); /* Azul gamer */
+  opacity: 1;
+  font-weight: 700;
   position: relative;
   padding-bottom: 4px;
+  transition: color 0.3s, text-shadow 0.3s;
+}
+
+.nav-item a:hover{
+  color: var(--color-primary2); /* Verde neon suave */
+  text-shadow: 0 0 8px var(--color-primary2), 0 0 2px #fff;
 }
 
 .nav-item a::after{
@@ -130,7 +138,8 @@ header{
   left: 0;
   width: 100%;
   height: 3px;
-  background-color: var(--color-primary1);
+  background: linear-gradient(90deg, var(--color-primary1), var(--color-primary2));
+  border-radius: 2px;
   transform: scaleX(0);
   transform-origin: center;
   transition: transform 0.3s ease;
@@ -138,7 +147,8 @@ header{
 
 .nav-item.active a{
   color: var(--color-primary2);
-  opacity: 70%;
+  opacity: 1;
+  text-shadow: 0 0 8px var(--color-primary2), 0 0 2px #fff;
 }
 
 .nav-item.active a::after{
@@ -429,6 +439,14 @@ header{
   display: flex;
   align-items: center;
   gap: 20px;
+}
+
+.dish-image {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px var(--shadow);
 }
 
 @media screen and (max-width: 1170px){
