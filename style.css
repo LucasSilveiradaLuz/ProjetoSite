@@ -25,6 +25,7 @@
 /* GERAL */
 body{
   background-color: var(--color-secundary1);
+  color: #e0e0e0; /* cinza claro para o texto */
 }
 
 html{
@@ -437,16 +438,15 @@ header{
 
 .dish-price{
   display: flex;
-  align-items: center;
-  gap: 20px;
+  flex-direction: column; /* Deixa o preço e o botão um embaixo do outro */
+  align-items: center;    /* Centraliza horizontalmente */
+  gap: 10px;
 }
 
-.dish-image {
-  width: 100%;
-  height: 250px;
-  object-fit: cover;
-  border-radius: 12px;
-  box-shadow: 0 2px 12px var(--shadow);
+.dish-price h4{
+  font-weight: bold;      /* Negrito */
+  text-align: center;     /* Centralizado */
+  font-size: 1.3rem;
 }
 
 @media screen and (max-width: 1170px){
@@ -481,7 +481,7 @@ header{
 }
 
 .raitings-chef{
-  width: 500px;
+  width: 300px;
   height: auto;
 }
 
@@ -536,6 +536,14 @@ header{
 
 .name{
   font-weight: bold;
+}
+
+.section-title,
+.section-subtitle,
+.dish-description,
+.feedback-content p,
+.name {
+  color: #e0e0e0 !important;
 }
 
 @media screen and (max-width: 1170px){
