@@ -408,8 +408,25 @@ header{
   transform: translateY(-4px);
 }
 
-.dish img{
-  width: 200px;
+.dish img {
+  width: 180px;           /* Tamanho padrão para todas as imagens */
+  height: 180px;          /* Altura fixa para padronizar */
+  object-fit: cover;      /* Corta e centraliza a imagem para preencher o espaço */
+  border-radius: 16px;    /* Cantos arredondados para todas */
+  background: #232136;    /* Fundo padrão caso a imagem tenha transparência */
+  display: block;
+  margin: 0 auto;
+}
+
+/* Ajuste apenas para a imagem do Call of Duty */
+.dish img[alt*="Call of Duty"] {
+  width: 180px !important;
+  height: 180px !important;
+  object-fit: cover !important;
+  background: #232136;
+  border-radius: 16px;
+  display: block;
+  margin: 0 auto;
 }
 
 .dish-heart{
